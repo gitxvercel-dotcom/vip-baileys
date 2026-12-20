@@ -34,7 +34,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainers at **danuz.dev@gmail.com**. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainers at **SAHAN-OFC** via https://www.sahanhost.qzz.io or a private [GitHub security advisory](https://github.com/gitxvercel-dotcom/vip-baileys/security/advisories/new). All complaints will be reviewed and investigated promptly and fairly.
 
 ## Attribution
 

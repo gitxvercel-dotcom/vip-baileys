@@ -1,5 +1,5 @@
 /**
- * @dnuzi/baileys – Performance Utilities
+ * @sahan-ofc/baileys – Performance Utilities
  *
  * Provides:
  *  - performanceModeDefaults   → cache & pipeline tunables per mode

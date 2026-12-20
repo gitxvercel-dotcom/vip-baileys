@@ -3,7 +3,6 @@ import { DEFAULT_CONNECTION_CONFIG } from './defaults.js'
 import { makeCommunitiesSocket } from './socket/business-communities.js'
 import { makeMessageBuilderSocket } from './socket/socket-builder.js'
 import { applyPerformanceMode } from './foundation/performance.js'
-import { sealRuntimeTag } from './foundation/socket-utils.js'
 
 const RESET = '\x1b[0m'
 const rgb = (r, g, b, bold = false) => `\x1b[${bold ? '1;' : ''}38;2;${r};${g};${b}m`
@@ -61,7 +60,7 @@ const BORDER_PALETTE = [
 	[255, 209, 102]
 ]
 
-let _pkgVersion = '0.2.3'
+let _pkgVersion = '2.0.0'
 try {
 	const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 	if (pkg?.version) _pkgVersion = pkg.version
@@ -69,11 +68,11 @@ try {
 	// fallback version
 }
 
-const _bTitle = 'DanuZz Baileyz'
-const _bDev = '@DanuZz'
-sealRuntimeTag(_bTitle, _bDev)
+const _bTitle = 'SAHAN-OFC Baileys'
+const _bDev = 'SAHAN-OFC (www.sahanhost.qzz.io)'
+const _bBase = 'DanuZz (@dnuzi/baileys) · WhiskeySockets'
 
-const latestUpdate = new Date('2026-12-20')
+const latestUpdate = new Date('2026-12-21')
 const W = 62
 const padRow = (content, visibleLen) => {
 	const right = Math.max(0, W - visibleLen)
@@ -111,18 +110,23 @@ const verText = `v${_pkgVersion}  •  Node ${process.version}`
 const updText = `${latestUpdate.toISOString().slice(0, 10)}`
 const modeText = 'Zero-Deps · VoIP Recorder · Auto Status'
 
-console.log('')
-console.log(topBorder)
-console.log(padRow(titleRow, titlePadL + titlePlain.length))
-console.log(padRow(subRow, subPadL + subPlain.length))
-console.log(midBorder)
-console.log(row([255, 107, 178], 'Developer', _bDev, rainbowMix(_bDev, { startHue: 175, span: 150, bold: true })))
-console.log(row([92, 225, 230], 'Release', verText, gradient(verText, [[105, 240, 255], [128, 255, 195]], { bold: true })))
-console.log(row([255, 209, 102], 'Updated', updText, rgb(255, 224, 130, true) + updText + RESET))
-console.log(row([184, 134, 255], 'Features', modeText, rainbowMix(modeText, { startHue: 25, span: 280, bold: false, l: 0.72 })))
-console.log(botBorder)
-console.log(rainbowMix('   ✨ Thank you for using DanuZz Baileyz · Enjoy & stay connected! 🚀', { startHue: 190, span: 260, bold: true }))
-console.log('')
+// Set BAILEYS_NO_BANNER=1 (or true/yes) to silence the startup banner.
+const _noBanner = ['1', 'true', 'yes'].includes(String(process.env.BAILEYS_NO_BANNER ?? '').toLowerCase())
+if (!_noBanner) {
+	console.log('')
+	console.log(topBorder)
+	console.log(padRow(titleRow, titlePadL + titlePlain.length))
+	console.log(padRow(subRow, subPadL + subPlain.length))
+	console.log(midBorder)
+	console.log(row([255, 107, 178], 'Developer', _bDev, rainbowMix(_bDev, { startHue: 175, span: 150, bold: true })))
+	console.log(row([92, 225, 230], 'Release', verText, gradient(verText, [[105, 240, 255], [128, 255, 195]], { bold: true })))
+	console.log(row([255, 209, 102], 'Updated', updText, rgb(255, 224, 130, true) + updText + RESET))
+	console.log(row([184, 134, 255], 'Features', modeText, rainbowMix(modeText, { startHue: 25, span: 280, bold: false, l: 0.72 })))
+	console.log(row([135, 224, 255], 'Based on', _bBase, rainbowMix(_bBase, { startHue: 200, span: 120, bold: false, l: 0.72 })))
+	console.log(botBorder)
+	console.log(rainbowMix('   ✨ Thank you for using SAHAN-OFC Baileys · Enjoy & stay connected! 🚀', { startHue: 190, span: 260, bold: true }))
+	console.log('')
+}
 
 const makeWASocket = config => {
 	const newConfig = {

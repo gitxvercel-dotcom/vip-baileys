@@ -1,0 +1,16 @@
+@sahan-ofc/baileys
+Copyright (c) 2026 SAHAN-OFC (https://www.sahanhost.qzz.io)
+
+This package is based on the work of others, and their notices are kept:
+
+  - @dnuzi/baileys v0.2.3 by DanuZz (MIT License)
+    https://github.com/dnuzi/baileys
+    Copyright (c) 2026 DanuZz (see LICENSE)
+
+  - Baileys by WhiskeySockets and contributors (MIT License)
+    https://github.com/WhiskeySockets/Baileys
+
+  - Protocol Buffer definitions from wa-proto by WPP Connect
+    https://github.com/wppconnect-team/wa-proto
+
+The MIT License text in the LICENSE file applies to this package.

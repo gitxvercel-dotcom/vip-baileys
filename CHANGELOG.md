@@ -1,6 +1,24 @@
 # Changelog
 
-All notable changes to **`@dnuzi/baileys`** are documented in this file.
+All notable changes to **`@sahan-ofc/baileys`** are documented in this file.
+
+Releases up to and including 0.2.3 were published upstream as `@dnuzi/baileys` by DanuZz. Version 2.0.0 is the first release under the `@sahan-ofc/baileys` name.
+
+## [2.0.0] - 2026-12-21
+
+### Changed
+- Package renamed to **`@sahan-ofc/baileys`**, maintained by SAHAN-OFC (https://www.sahanhost.qzz.io). Library behavior is otherwise unchanged from upstream 0.2.3; the major version marks the new package identity, not an API break.
+- Updated `package.json` metadata (author, homepage, repository, bugs), documentation, issue templates, security policy and contribution guide for the new name.
+- Added a `NOTICE` file with attribution and a README disclaimer about WhatsApp Terms of Service risks.
+- Replaced the two `@dnuzi` credit text files inside `src/` and `WAProto/` with the `NOTICE` file.
+- Removed the upstream funding links.
+- Startup banner rebranded to SAHAN-OFC, with a "Based on" credit line for DanuZz (`@dnuzi/baileys`) and WhiskeySockets.
+
+### Added
+- `BAILEYS_NO_BANNER=1` environment variable to silence the startup banner.
+
+### Removed
+- The hidden runtime "origin" check in `src/foundation/socket-utils.js` (`verifyRuntimeOrigin`, `sealRuntimeTag` and their scrambled strings). It threw an error from `makeWASocket` and `sendMessage` whenever the original branding in `src/index.js` or `package.json` was changed, and it attached hidden metadata to the socket. Attribution is kept in `LICENSE`, `NOTICE`, the README and the startup banner.
 
 ## [0.2.3] - 2026-12-20
 

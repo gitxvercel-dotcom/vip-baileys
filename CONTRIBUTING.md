@@ -1,6 +1,6 @@
-# Contributing to @dnuzi/baileys
+# Contributing to @sahan-ofc/baileys
 
-Thank you for your interest in contributing to **@dnuzi/baileys**! Contributions of all kinds — bug reports, feature requests, documentation improvements, and pull requests — are welcome.
+Thank you for your interest in contributing to **@sahan-ofc/baileys**! Contributions of all kinds — bug reports, feature requests, documentation improvements, and pull requests — are welcome.
 
 ## Getting Started
 
@@ -12,11 +12,11 @@ Thank you for your interest in contributing to **@dnuzi/baileys**! Contributions
 ### Local Setup
 
 ```bash
-git clone https://github.com/dnuzi/baileys.git
-cd baileys
+git clone https://github.com/gitxvercel-dotcom/vip-baileys.git
+cd vip-baileys
 ```
 
-No `npm install` build step is required for core development — `@dnuzi/baileys` ships with zero required runtime bloat and runs directly as native ES Modules (`"type": "module"`).
+No `npm install` build step is required for core development — `@sahan-ofc/baileys` ships with zero required runtime bloat and runs directly as native ES Modules (`"type": "module"`).
 
 ## Project Structure
 
@@ -68,6 +68,6 @@ scripts/             # Benchmark scripts
 
 ## Questions & Support
 
-- Open a [GitHub Issue](https://github.com/dnuzi/baileys/issues) for bugs or feature requests.
-- Use [GitHub Discussions](https://github.com/dnuzi/baileys/discussions) for questions and community showcase.
+- Open a [GitHub Issue](https://github.com/gitxvercel-dotcom/vip-baileys/issues) for bugs or feature requests.
+- Use [GitHub Discussions](https://github.com/gitxvercel-dotcom/vip-baileys/discussions) for questions and community showcase.
 - Website: [www.dnuz.top](https://www.dnuz.top)
