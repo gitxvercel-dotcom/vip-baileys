@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/dnuzi/mova-npm-media/771b2cfb40aa7aa905214c6ca8e400040bb43b0f/assets/banner.svg" alt="@sahan-ofc/baileys" width="100%" />
+<img src="https://raw.githubusercontent.com/gitxvercel-dotcom/db_198383333737/c4498865c38f8d0ac80fe004f67f8a9f77c8cb82bd9f7776ce8dd54dc24c085c/banner-animated.svg" alt="@sahan-ofc/baileys" width="100%" />
 
 <br/>
 
