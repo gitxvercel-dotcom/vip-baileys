@@ -1,6 +1,6 @@
 /**
  * src/foundation/builders.js
- * Fluent message builders for @dnuzi/baileys
+ * Fluent message builders for @sahan-ofc/baileys
  * — CJS-compatible, zero top-level await
  */
 

@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/dnuzi/mova-npm-media/771b2cfb40aa7aa905214c6ca8e400040bb43b0f/assets/banner.svg" alt="@dnuzi/baileys" width="100%" />
+<img src="https://raw.githubusercontent.com/dnuzi/mova-npm-media/771b2cfb40aa7aa905214c6ca8e400040bb43b0f/assets/banner.svg" alt="@sahan-ofc/baileys" width="100%" />
 
 <br/>
 
 
-# @dnuzi/baileys
+# @sahan-ofc/baileys
 
 **A fast, lightweight WhatsApp Web API for Node.js.**
 
-[![npm](https://img.shields.io/npm/v/@dnuzi/baileys?style=flat-square&color=black&label=npm)](https://npmjs.com/package/@dnuzi/baileys)
-[![version](https://img.shields.io/badge/version-v0.2.3-black?style=flat-square)](https://npmjs.com/package/@dnuzi/baileys)
-[![downloads](https://img.shields.io/npm/dm/@dnuzi/baileys?style=flat-square&color=black)](https://npmjs.com/package/@dnuzi/baileys)
+[![npm](https://img.shields.io/npm/v/@sahan-ofc/baileys?style=flat-square&color=black&label=npm)](https://npmjs.com/package/@sahan-ofc/baileys)
+[![version](https://img.shields.io/badge/version-v2.0.0-black?style=flat-square)](https://npmjs.com/package/@sahan-ofc/baileys)
+[![downloads](https://img.shields.io/npm/dm/@sahan-ofc/baileys?style=flat-square&color=black)](https://npmjs.com/package/@sahan-ofc/baileys)
 [![node](https://img.shields.io/badge/node-%E2%89%A518-black?style=flat-square&logo=node.js)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-MIT-black?style=flat-square)](https://opensource.org/licenses/MIT)
 
@@ -34,9 +34,11 @@
 | 🧩 **Messages** | Buttons, carousels, widgets, polls, events, payments, AI rich |
 | 🗄️ **Sessions** | Multi-file, single-file, SQLite or MongoDB auth storage |
 
-Made by [@DanuZz](https://danuzz.movanest.xyz) · Package: [npmjs.com/package/@dnuzi/baileys](https://npmjs.com/package/@dnuzi/baileys)
+Maintained by [SAHAN-OFC](https://www.sahanhost.qzz.io) · Package: [npmjs.com/package/@sahan-ofc/baileys](https://npmjs.com/package/@sahan-ofc/baileys) · Based on [`@dnuzi/baileys`](https://github.com/dnuzi/baileys) by DanuZz
 
-> v0.2.3 Update: **Fixed VoIP outgoing calls, ACK error 439, LID JID handling, and live audio/video relay connectivity** — fixed `<offer>` stanza child order & capability byte (`0x13`), preserved `@lid` JIDs in `Voip.call()`, mapped WhatsApp relay port `3478` → `3480` for DTLS/SCTP handshake, terminated failed calls on ACK error, and prevented uncaught safety-timeout crashes. Zero runtime dependencies.
+> **v2.0.0:** Rebranded and maintained as `@sahan-ofc/baileys` by [SAHAN-OFC](https://www.sahanhost.qzz.io). Behavior is otherwise unchanged from the upstream `@dnuzi/baileys` v0.2.3 it is based on. The startup banner can now be silenced with `BAILEYS_NO_BANNER=1`.
+>
+> Upstream v0.2.3 update: **Fixed VoIP outgoing calls, ACK error 439, LID JID handling, and live audio/video relay connectivity** — fixed `<offer>` stanza child order & capability byte (`0x13`), preserved `@lid` JIDs in `Voip.call()`, mapped WhatsApp relay port `3478` → `3480` for DTLS/SCTP handshake, terminated failed calls on ACK error, and prevented uncaught safety-timeout crashes. Zero runtime dependencies.
 
 <p align="center"><img src="https://raw.githubusercontent.com/dnuzi/mova-npm-media/771b2cfb40aa7aa905214c6ca8e400040bb43b0f/assets/divider.svg" width="100%" height="10" alt=""/></p>
 
@@ -45,13 +47,13 @@ Made by [@DanuZz](https://danuzz.movanest.xyz) · Package: [npmjs.com/package/@d
 Requires **Node.js 18+** and **FFmpeg**. Calls also need `ffprobe` available in `PATH`.
 
 ```bash
-npm install @dnuzi/baileys
+npm install @sahan-ofc/baileys
 ```
 
 ```json
 {
   "dependencies": {
-    "@dnuzi/baileys": "v0.2.3"
+    "@sahan-ofc/baileys": "2.0.0"
   }
 }
 ```
@@ -67,7 +69,7 @@ import makeWASocket, {
   useMultiFileAuthState,
   DisconnectReason,
   extractMessageContent
-} from '@dnuzi/baileys'
+} from '@sahan-ofc/baileys'
 
 const PHONE_NUMBER = '' // e.g. '948123456789' to use a pairing code
 const PAIR_CODE = ''    // optional custom 8-character code
@@ -135,6 +137,8 @@ start()
 
 > Your login is stored in `./session`. Keep it private and out of git.
 
+> Set the environment variable `BAILEYS_NO_BANNER=1` to silence the startup banner.
+
 ### ⚙️ Socket options
 
 | Option | Default | What it does |
@@ -167,7 +171,7 @@ start()
 Built for both single bots and multi-session hosting scripts (`1,000–10,000+` sessions on low RAM). Compile commands once into a shared O(1) HashMap with built-in guards, `ctx.ask()` prompts, hot-reloadable plugins, and full `switch/case` support:
 
 ```javascript
-import makeWASocket, { createCommandEngine } from '@dnuzi/baileys'
+import makeWASocket, { createCommandEngine } from '@sahan-ofc/baileys'
 
 // Share ONE engine instance across 1 or 10,000+ sockets (zero per-session duplicate plugins)
 const engine = createCommandEngine({
@@ -276,7 +280,7 @@ engine.attach(sock, { sessionId: 'user_1' })
 
 ## ⚡ Performance Optimization & Latency Tuning
 
-`@dnuzi/baileys` includes an internal performance engine engineered to minimize bot response latency and eliminate redundant network operations without breaking any existing Baileys APIs.
+`@sahan-ofc/baileys` includes an internal performance engine engineered to minimize bot response latency and eliminate redundant network operations without breaking any existing Baileys APIs.
 
 ### 🚀 Performance Modes
 
@@ -346,7 +350,7 @@ import {
   useSingleFileAuthState,
   useSqliteAuthState,
   useMongoDBAuthState
-} from '@dnuzi/baileys'
+} from '@sahan-ofc/baileys'
 
 const multi  = await useMultiFileAuthState('./session')              // one file per key
 const single = await useSingleFileAuthState('./session.json')        // one file, flushed in batches
@@ -364,7 +368,7 @@ Stores session credentials and Signal cryptographic keys in an SQLite database f
 **1. Basic setup (Built-in engine)**
 
 ```javascript
-import makeWASocket, { useSqliteAuthState } from '@dnuzi/baileys'
+import makeWASocket, { useSqliteAuthState } from '@sahan-ofc/baileys'
 
 const { state, saveCreds } = await useSqliteAuthState({
   dbPath: './session.db'
@@ -382,7 +386,7 @@ sock.ev.on('creds.update', saveCreds)
 
 ```javascript
 import Database from 'better-sqlite3'
-import makeWASocket, { useSqliteAuthState } from '@dnuzi/baileys'
+import makeWASocket, { useSqliteAuthState } from '@sahan-ofc/baileys'
 
 const db = new Database('./session.db')
 
@@ -418,7 +422,7 @@ Store session credentials and encryption keys directly in MongoDB (local or Mong
 **1. Connect via MongoDB URI**
 
 ```javascript
-import makeWASocket, { useMongoDBAuthState } from '@dnuzi/baileys'
+import makeWASocket, { useMongoDBAuthState } from '@sahan-ofc/baileys'
 
 const { state, saveCreds } = await useMongoDBAuthState({
   url: 'mongodb+srv://user:password@cluster.mongodb.net/?retryWrites=true&w=majority',
@@ -441,7 +445,7 @@ If your app already connects to MongoDB, pass the collection directly — no ext
 
 ```javascript
 import { MongoClient } from 'mongodb'
-import { useMongoDBAuthState } from '@dnuzi/baileys'
+import { useMongoDBAuthState } from '@sahan-ofc/baileys'
 
 const client = new MongoClient('mongodb://localhost:27017')
 await client.connect()
@@ -456,7 +460,7 @@ const { state, saveCreds } = await useMongoDBAuthState(collection, 'main-session
 
 ```javascript
 import mongoose from 'mongoose'
-import { useMongoDBAuthState } from '@dnuzi/baileys'
+import { useMongoDBAuthState } from '@sahan-ofc/baileys'
 
 await mongoose.connect('mongodb://localhost:27017/whatsapp_bot')
 
@@ -482,7 +486,7 @@ const { state, saveCreds } = await useMongoDBAuthState(collection)
 Route different authentication key types to separate backends (e.g. `creds` to Postgres, `pre-key` to Redis, `session` to memory):
 
 ```javascript
-import makeWASocket, { useKeyvAuthState } from '@dnuzi/baileys'
+import makeWASocket, { useKeyvAuthState } from '@sahan-ofc/baileys'
 
 // Multi-backend per-type routing
 const { state, saveCreds } = await useKeyvAuthState('my-session', {
@@ -530,8 +534,8 @@ await sock.sendMessage(jid, { react: { text: '👍', key: m.key } })
 await sock.sendMessage(jid, {
   contacts: {
     contacts: [{
-      displayName: 'DanuZz',
-      vcard: 'BEGIN:VCARD\nVERSION:3.0\nFN:DanuZz\nTEL;type=CELL:+948123456789\nEND:VCARD'
+      displayName: 'SAHAN-OFC',
+      vcard: 'BEGIN:VCARD\nVERSION:3.0\nFN:SAHAN-OFC\nTEL;type=CELL:+948123456789\nEND:VCARD'
     }]
   }
 })
@@ -599,7 +603,7 @@ await sock.sendMessage(jid, {
     }
   ],
   name: '📦 My Sticker Pack',
-  publisher: 'DanuZz',
+  publisher: 'SAHAN-OFC',
   description: 'Optional pack description'
 })
 ```
@@ -611,7 +615,7 @@ await sock.sendMessage(jid, {
 | `cover` | `{ url: string }` \| `Buffer` | **Required.** The pack tray icon / cover image |
 | `stickers` | `Array<{ data: { url } \| Buffer, emojis?: string[] }>` | **Required.** List of stickers (up to 60 stickers) |
 | `name` | `string` | Name of the sticker pack (e.g. `'📦 My Sticker Pack'`) |
-| `publisher` | `string` | Author / publisher name (e.g. `'DanuZz'`) |
+| `publisher` | `string` | Author / publisher name (e.g. `'SAHAN-OFC'`) |
 | `description` | `string` | Optional description of the pack |
 
 
@@ -679,7 +683,7 @@ await sock.sendMessage(newsletterJid, {
 Create realistic fake quoted previews or relay messages as another participant:
 
 ```javascript
-import { createFakeQuoted } from '@dnuzi/baileys'
+import { createFakeQuoted } from '@sahan-ofc/baileys'
 
 // Create a fake quoted message structure
 const fakeQuoted = createFakeQuoted('Hey there, this was quoted!', {
@@ -743,7 +747,7 @@ Exported helpers: `isStatusMessage`, `resolveStatusParticipant`, `markStatusSeen
 Set preset chat themes or custom solid background/bubble colors for chats and groups:
 
 ```javascript
-import { CHAT_THEMES } from '@dnuzi/baileys'
+import { CHAT_THEMES } from '@sahan-ofc/baileys'
 
 // Set a preset theme using the helper
 await sock.setChatTheme(jid, 'Default-Blue@Minimal')
@@ -808,7 +812,7 @@ await sock.relayMessage(jid, message, { protected: true })
 ```javascript
 await sock.sendMessage(jid, {
   text: 'Choose one:',
-  footer: 'DanuZz',
+  footer: 'SAHAN-OFC',
   nativeFlow: [
     { text: '👋🏻 Yes', id: 'yes_1' },
     { text: '📞 Call', call: '948123456789' },
@@ -829,7 +833,7 @@ await sock.sendMessage(jid, {
   image: { url: './promo.jpg' },
   title: 'Flash Sale',
   caption: 'Up to 50% off today only',
-  footer: 'DanuZz',
+  footer: 'SAHAN-OFC',
   nativeFlow: [
     { text: 'Shop Now', url: 'https://shop.example.com' },
     { text: 'Copy Code', copy: 'SALE50' }
@@ -844,7 +848,7 @@ Card headers can be an image, a video or a product.
 ```javascript
 await sock.sendMessage(jid, {
   text: 'Check out our new arrivals:',
-  footer: 'DanuZz',
+  footer: 'SAHAN-OFC',
   cards: [
     { image: { url: './item-a.jpg' }, title: 'Item A', caption: 'New in stock', nativeFlow: [{ text: 'View', id: 'view_a' }] },
     { video: { url: './item-b.mp4' }, title: 'Item B', caption: 'Limited edition', nativeFlow: [{ text: 'View', id: 'view_b' }] },
@@ -909,7 +913,7 @@ Old format. Prefer `nativeFlow`.
 ```javascript
 await sock.sendMessage(jid, {
   text: 'Choose one:',
-  footer: 'DanuZz',
+  footer: 'SAHAN-OFC',
   templateButtons: [
     { text: 'Reply', id: 'r1' },
     { text: 'Visit', url: 'https://example.com' },
@@ -942,7 +946,7 @@ await sock.aiRich()
   .addCode('javascript', `console.log('Hello World')`)
   .addHtml(['<html>Hello world</html>', 'Tab 1'], ['<html>Hi twin</html>', 'Tab 2'])
   .addTable([
-    ['Name', 'DanuZz'],
+    ['Name', 'SAHAN-OFC'],
     ['Bio', 'Im developer'],
     ['Age', '67']
   ])
@@ -1055,7 +1059,7 @@ Send stickers that play audio when tapped (uses `audioStickerMessage` + embedded
 await sock.sendStickerAudio(jid, {
   video: { url: './clip.mp4' },
   packname: 'My Pack',
-  author: 'DanuZz'
+  author: 'SAHAN-OFC'
 })
 
 // Photo or WebP sticker + separate audio track
@@ -1063,7 +1067,7 @@ await sock.sendStickerAudio(jid, {
   image: { url: './photo.jpg' }, // or sticker: webpBuffer
   audio: { url: './sound.mp3' },
   packname: 'Sound Stickers',
-  author: 'DanuZz',
+  author: 'SAHAN-OFC',
   emojis: ['🔊']
 })
 
@@ -1085,7 +1089,7 @@ Exported helpers: `sendStickerAudio`, `patchAudioStickerProto`, `addWebpExif`, `
 Stack sticker reactions on any message using `messageAssociation` (type `11`), and optionally serialize stickers into JSON-safe slots for persistence:
 
 ```javascript
-import { packStickerReact, createStickerReactStore } from '@dnuzi/baileys'
+import { packStickerReact, createStickerReactStore } from '@sahan-ofc/baileys'
 
 // React directly with a replied sticker message (or raw stickerMessage)
 await sock.sendStickerReact(chatJid, targetMsg.key, stickerMsg, 3, { delayMs: 350 })
@@ -1114,7 +1118,7 @@ Exported helpers: `sendStickerReact`, `packStickerReact`, `unpackStickerReact`, 
 Decrypt and open view-once images, videos, round videos (`ptvMessage`), voice notes, and text messages. `androidLogin: true` is enabled by default so WhatsApp delivers view-once media keys, and `cacheViewOnce` stores incoming view-once keys (no media bytes) so replying to a view-once still works even if WhatsApp strips `mediaKey` from the quoted copy.
 
 ```javascript
-import { isViewOnceMessage, extractViewOnceMedia } from '@dnuzi/baileys'
+import { isViewOnceMessage, extractViewOnceMedia } from '@sahan-ofc/baileys'
 
 sock.ev.on('messages.upsert', async ({ messages }) => {
   for (const m of messages) {
@@ -1202,7 +1206,7 @@ const search = await sock.newsletterDirectorySearch('tech', { limit: 10 })
 Build complex WhatsApp message payloads cleanly with fluent builders:
 
 ```javascript
-import { Button, Interactive, Carousel, Album, Poll, Event, A2UI } from '@dnuzi/baileys'
+import { Button, Interactive, Carousel, Album, Poll, Event, A2UI } from '@sahan-ofc/baileys'
 
 // Button builder
 new Button(sock)
@@ -1237,7 +1241,7 @@ Calls need `ffmpeg` and `ffprobe` in `PATH`. Create **one `Voip` per socket** af
 ### Start a call
 
 ```javascript
-import Voip from '@dnuzi/baileys/voip'
+import Voip from '@sahan-ofc/baileys/voip'
 
 const voip = new Voip(sock, {
   ffprobePath: 'ffprobe',
@@ -1382,7 +1386,7 @@ await voip.end(true)        // only release the slots
 Record active calls directly to MP3 (16 kHz PCM) or MP4 (raw H.264 Annex-B + AAC with `+faststart`), including mid-call video upgrades. Uses system `ffmpeg` (zero extra npm dependencies).
 
 ```javascript
-import Voip, { CallRecorder, startRecording, stopRecording, stopAndSendRecording, listRecordings } from '@dnuzi/baileys/voip'
+import Voip, { CallRecorder, startRecording, stopRecording, stopAndSendRecording, listRecordings } from '@sahan-ofc/baileys/voip'
 
 // Record directly from a VoipCall
 call.record({ dir: './recordings', isVideo: true, sock, targetJid: ownerJid })
@@ -1429,6 +1433,10 @@ Normalized `Voip` control methods: `setMuted`, `setHandRaised`, `setVideoEnabled
 
 <p align="center"><img src="https://raw.githubusercontent.com/dnuzi/mova-npm-media/771b2cfb40aa7aa905214c6ca8e400040bb43b0f/assets/divider.svg" width="100%" height="10" alt=""/></p>
 
+## ⚠️ Disclaimer
+
+This project is not affiliated with, authorized by, or endorsed by WhatsApp or Meta. Using unofficial clients can violate WhatsApp's Terms of Service and may get a phone number restricted or banned. Some features (impersonation helpers such as `sendAsMimic` and fake quoted messages, "stealth" delivery, mass calling, bulk reactions, auto status reactions) are especially risky. Use them responsibly, only with consent, and at your own risk.
+
 ## 🙏 Credits
 
 This library is built on the original **[Baileys](https://github.com/WhiskeySockets/Baileys)** by **[@WhiskeySockets](https://github.com/WhiskeySockets)**.
@@ -1438,17 +1446,17 @@ Thanks to the Baileys maintainers and contributors:
 
 Protocol Buffer definitions come from [`wa-proto`](https://github.com/wppconnect-team/wa-proto) by [WPP Connect](https://github.com/wppconnect-team).
 
-Additional code and modifications by [DanuZz](https://danuzz.movanest.xyz).
+Based on [`@dnuzi/baileys`](https://github.com/dnuzi/baileys) v0.2.3 by [DanuZz](https://danuzz.movanest.xyz) (MIT license). Maintained and extended by [SAHAN-OFC](https://www.sahanhost.qzz.io).
 
 <p align="center"><img src="https://raw.githubusercontent.com/dnuzi/mova-npm-media/771b2cfb40aa7aa905214c6ca8e400040bb43b0f/assets/divider.svg" width="100%" height="10" alt=""/></p>
 
 ## 📄 License
 
-MIT © [DanuZz](https://danuzz.movanest.xyz). See [LICENSE](https://opensource.org/licenses/MIT).
+MIT © [SAHAN-OFC](https://www.sahanhost.qzz.io) and [DanuZz](https://danuzz.movanest.xyz). See [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
 
 ## 📞 Contact
 
-[MovaNest](https://www.movanest.xyz) · [@DanuZz](https://danuzz.movanest.xyz)
+[SAHAN-OFC](https://www.sahanhost.qzz.io) · [GitHub](https://github.com/gitxvercel-dotcom/vip-baileys)
 
 <div align="center">
 

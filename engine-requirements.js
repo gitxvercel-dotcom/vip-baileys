@@ -5,7 +5,7 @@ if (major < 18) {
     `\n` +
     `🔴  Oh no! 🚨\n` +
     `\n` +
-    `   The package **@dnuzi/baileys** requires Node.js 18+ to run reliably.\n` +
+    `   The package **@sahan-ofc/baileys** requires Node.js 18+ to run reliably.\n` +
     `   You're currently on Node.js ${process.versions.node}. 😔\n` +
     `\n` +
     `   💡 Quick fix: Upgrade to Node.js 18+ (recommended: latest LTS)!\n` +

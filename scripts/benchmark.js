@@ -1,5 +1,5 @@
 /**
- * @dnuzi/baileys - Performance Benchmark Suite
+ * @sahan-ofc/baileys - Performance Benchmark Suite
  * Measures real-world performance across:
  * 1. Message Deduplicator throughput and memory footprint
  * 2. Request Coalescing and Group Metadata caching
@@ -16,7 +16,7 @@ import createLogger from '../src/foundation/logger.js'
 const logger = createLogger.child({ class: 'benchmark' })
 
 console.log('╔══════════════════════════════════════════════════════════════╗')
-console.log('║       @dnuzi/baileys - Real-World Performance Benchmark      ║')
+console.log('║     @sahan-ofc/baileys - Real-World Performance Benchmark    ║')
 console.log('╚══════════════════════════════════════════════════════════════╝\n')
 
 // ─── 1. Message Deduplicator Benchmark ───────────────────────────────────────
