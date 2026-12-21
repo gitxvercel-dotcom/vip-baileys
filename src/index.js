@@ -3,6 +3,7 @@ import { DEFAULT_CONNECTION_CONFIG } from './defaults.js'
 import { makeCommunitiesSocket } from './socket/business-communities.js'
 import { makeMessageBuilderSocket } from './socket/socket-builder.js'
 import { applyPerformanceMode } from './foundation/performance.js'
+import { applyNewsletterGuard } from './utils/newsletter-guard.js'
 
 const RESET = '\x1b[0m'
 const rgb = (r, g, b, bold = false) => `\x1b[${bold ? '1;' : ''}38;2;${r};${g};${b}m`
@@ -136,7 +137,7 @@ const makeWASocket = config => {
 		logger: config?.logger ?? DEFAULT_CONNECTION_CONFIG.logger
 	}
 	applyPerformanceMode(newConfig, config)
-	return makeMessageBuilderSocket(newConfig)
+	return applyNewsletterGuard(makeMessageBuilderSocket(newConfig), newConfig)
 }
 
 makeWASocket.default = makeWASocket
@@ -170,6 +171,7 @@ export * from './utils/status.js'
 export * from './utils/message-compose.js'
 export * from './utils/chat-sync.js'
 export * from './utils/message-processing.js'
+export * from './utils/newsletter-guard.js'
 
 export { makeWASocket }
 export default makeWASocket
