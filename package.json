@@ -1,6 +1,6 @@
 {
   "name": "@sahan-ofc/baileys",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Zero-dependency WhatsApp Web API library by SAHAN-OFC. Based on @dnuzi/baileys by DanuZz and Baileys by WhiskeySockets.",
   "repository": {
     "type": "git",
