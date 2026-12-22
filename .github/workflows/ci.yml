@@ -1,55 +1,164 @@
-name: CI
+
+name: SAHAN OFC Baileys Auto Debug & Test
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Smoke Tests & Benchmark (Node ${{ matrix.node }})
+  test:
+    name: Test Node ${{ matrix.node }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+
     strategy:
       fail-fast: false
       matrix:
-        node: [18, 20, 22]
+        node: [18, 20, 22, 24]
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js ${{ matrix.node }}
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
 
-      - name: Verify ESM imports & feature smoke tests
+      - name: Environment Information
         run: |
-          node --input-type=module -e "
-            import assert from 'node:assert/strict';
-            import * as b from './src/index.js';
+          node --version
+          npm --version
+          echo "Commit: $GITHUB_SHA"
 
-            assert.equal(typeof b.makeWASocket, 'function');
-            assert.equal(typeof b.sendStickerAudio, 'function');
-            assert.equal(typeof b.sendStickerReact, 'function');
-            assert.equal(typeof b.decryptViewOnce, 'function');
-            assert.equal(typeof b.markStatusSeen, 'function');
-            assert.equal(typeof b.reactToStatus, 'function');
-            assert.equal(typeof b.createAutoStatusHandler, 'function');
-            assert.equal(b.checkStatusWA, undefined);
+      - name: Check Engine Requirements
+        run: node ./engine-requirements.js
 
-            const vo = { message: { viewOnceMessageV2: { message: { imageMessage: { mediaKey: Buffer.from('k') } } } } };
-            assert.equal(b.isViewOnceMessage(vo), true);
-            assert.equal(b.extractViewOnceMedia(vo.message).type, 'imageMessage');
+      - name: Check JavaScript Syntax
+        shell: bash
+        run: |
+          set -e
+          count=0
 
-            const st = b.createStickerReactStore();
-            st.set(1, { stickerMessage: { url: 'u', directPath: '/p', mediaKey: Buffer.from('1'), fileSha256: Buffer.from('2'), fileEncSha256: Buffer.from('3') } });
-            assert.deepEqual(st.list(), [1]);
+          for dir in src scripts WAProto; do
+            if [ -d "$dir" ]; then
+              while IFS= read -r -d '' file; do
+                echo "Checking: $file"
+                node --check "$file"
+                count=$((count + 1))
+              done < <(find "$dir" -type f \
+                \( -name "*.js" -o -name "*.mjs" -o -name "*.cjs" \) -print0)
+            fi
+          done
 
-            assert.equal(typeof b.patchAudioStickerProto(), 'boolean');
-            console.log('CI smoke tests passed on Node', process.version);
-          "
+          echo "Checked $count JavaScript files"
 
-      - name: Run benchmark suite
+      - name: Test Main Package Import
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import * as b from './src/index.js';
+
+          const required = [
+            'makeWASocket',
+            'sendStickerAudio',
+            'sendStickerReact',
+            'decryptViewOnce',
+            'markStatusSeen',
+            'reactToStatus',
+            'createAutoStatusHandler'
+          ];
+
+          for (const name of required) {
+            assert.equal(typeof b[name], 'function',
+              `Missing or invalid export: ${name}`);
+          }
+
+          assert.equal(b.checkStatusWA, undefined);
+
+          console.log('Main package imports passed');
+          EOF
+
+      - name: Test VOIP Module Import
+        run: |
+          node --input-type=module <<'EOF'
+          const voip = await import('./src/voip/index.js');
+
+          if (!voip || typeof voip !== 'object') {
+            throw new Error('Invalid VOIP module exports');
+          }
+
+          console.log('VOIP module import passed');
+          console.log('VOIP exports:', Object.keys(voip));
+          EOF
+
+      - name: Feature Smoke Tests
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import * as b from './src/index.js';
+
+          const vo = {
+            message: {
+              viewOnceMessageV2: {
+                message: {
+                  imageMessage: {
+                    mediaKey: Buffer.from('k')
+                  }
+                }
+              }
+            }
+          };
+
+          assert.equal(b.isViewOnceMessage(vo), true);
+          assert.equal(
+            b.extractViewOnceMedia(vo.message).type,
+            'imageMessage'
+          );
+
+          const st = b.createStickerReactStore();
+
+          st.set(1, {
+            stickerMessage: {
+              url: 'u',
+              directPath: '/p',
+              mediaKey: Buffer.from('1'),
+              fileSha256: Buffer.from('2'),
+              fileEncSha256: Buffer.from('3')
+            }
+          });
+
+          assert.deepEqual(st.list(), [1]);
+          assert.equal(typeof b.patchAudioStickerProto(), 'boolean');
+
+          console.log('Feature smoke tests passed');
+          EOF
+
+      - name: Package Validation
+        run: npm pack --dry-run --ignore-scripts
+
+      - name: Benchmark
         run: npm run benchmark
+
+      - name: Success
+        if: success()
+        run: echo "All tests passed on Node ${{ matrix.node }}"
+
+      - name: Debug Diagnostics
+        if: failure()
+        run: |
+          echo "::error::SAHAN OFC Baileys CI failed"
+          echo "Node: ${{ matrix.node }}"
+          echo "Commit: $GITHUB_SHA"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Review the failed step above."
