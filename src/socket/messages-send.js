@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto'
 import { AIRichBuilder } from '../foundation/ai-rich.js'
+import { htmlApp } from '../foundation/html-app.js'
 import { Boom } from '../foundation/boom.js'
 import { Cache } from '../foundation/cache.js'
 import { makeKeyedMutex, makeMutex } from '../foundation/concurrency.js'
@@ -1469,6 +1470,7 @@ export const makeMessagesSocket = (config) => {
     });
 
     fullSock.aiRich = () => new AIRichBuilder(fullSock);
+    fullSock.htmlApp = (jid, options) => htmlApp(fullSock, jid, options);
     fullSock.setChatTheme = async (jid, theme, options = {}) => {
         const themeSetting = typeof theme === 'string'
             ? { colorSchemeId: theme }

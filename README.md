@@ -15,7 +15,7 @@
 [![node](https://img.shields.io/badge/node-%E2%89%A518-black?style=flat-square&logo=node.js)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-MIT-black?style=flat-square)](https://opensource.org/licenses/MIT)
 
-[Install](#-install) · [Quick Start](#-quick-start) · [Command Engine](#-o1-micro-command-engine-multi-session--plugin-ready) · [Performance](#-performance-optimization--latency-tuning) · [Messages](#-messages) · [Interactive](#-interactive-messages) · [AI Rich](#-ai-rich-messages) · [Calls](#-calls) · [Credits](#-credits)
+[Install](#-install) · [Quick Start](#-quick-start) · [Command Engine](#-o1-micro-command-engine-multi-session--plugin-ready) · [Performance](#-performance-optimization--latency-tuning) · [Messages](#-messages) · [Interactive](#-interactive-messages) · [AI Rich](#-ai-rich-messages) · [HTML Apps](#-html-apps-htmlapp) · [Calls](#-calls) · [Credits](#-credits)
 
 </div>
 
@@ -994,6 +994,62 @@ await sock.sendMessage(jid, {
 | `send(jid, opts?)` | Send it. `opts.bypassDownload` (default `true`) sends the follow-up edit, other options go to `sendMessage` |
 
 </details>
+
+<p align="center"><img src="https://raw.githubusercontent.com/dnuzi/mova-npm-media/771b2cfb40aa7aa905214c6ca8e400040bb43b0f/assets/divider.svg" width="100%" height="10" alt=""/></p>
+
+## 🧩 HTML Apps (`htmlApp`)
+
+Write a small web page with **HTML, CSS and JavaScript** and send it as a WhatsApp message. It is shown inside the chat, like the arcade games bots send.
+
+```javascript
+await sock.htmlApp(jid, {
+  title: 'Tap Counter', // label shown on the message
+  html: `
+    <h1 id="n">0</h1>
+    <button id="btn">Tap me</button>
+  `,
+  css: `
+    body { font-family: sans-serif; text-align: center; background: #111827; color: #fff; }
+    button { padding: 12px 28px; font-size: 18px; border: 0; border-radius: 12px; }
+  `,
+  js: `
+    let n = 0
+    document.getElementById('btn').onclick = () => {
+      document.getElementById('n').textContent = ++n
+    }
+  `,
+  quoted: m
+})
+```
+
+You can also pass one complete page in `html` (with its own `<html>`, `<head>` and `<body>`). `css` and `js` are then added to it.
+
+| Option | Purpose |
+|---|---|
+| `html`, `css`, `js` | The three parts of your page. Provide at least one |
+| `title` | Label shown on the message (also used as the page `<title>`) |
+| `text` / `footer` | Optional markdown text above / below the page |
+| `tabs` | `[{ title, html, css, js }]`, several pages as tabs. Use it instead of `html/css/js` |
+| `url`, `trustedSources` | Passed to WhatsApp as-is with the HTML (`trustedSources` is an array of strings) |
+| `lang`, `head` | Page language (default `en`) and extra tags for `<head>` |
+| `quoted`, `forwarded`, `botJid`, `bypassDownload` | Same as `sock.aiRich().send()` |
+
+```javascript
+// Several pages as tabs
+await sock.htmlApp(jid, {
+  title: 'My Arcade',
+  tabs: [
+    { title: 'Counter', html: '<h1 id="n">0</h1>', js: 'document.getElementById("n").textContent = 42' },
+    { title: 'About', html: '<p>Made with SAHAN-OFC Baileys</p>' }
+  ]
+})
+
+// Only build the page (a string), for example to save it as a file and test it in a browser
+import { buildHtmlApp } from '@sahan-ofc/baileys'
+const page = buildHtmlApp({ title: 'Test', html: '<h1>Hello</h1>', css: 'h1{color:teal}', js: 'console.log("ready")' })
+```
+
+> The page is handed to WhatsApp exactly as written. What the viewer allows (scripts, external resources, page size) is decided by WhatsApp and may change, so test your page on a real phone. Keep it small, and never put secrets such as tokens in it, because everyone in the chat receives the full page.
 
 <p align="center"><img src="https://raw.githubusercontent.com/dnuzi/mova-npm-media/771b2cfb40aa7aa905214c6ca8e400040bb43b0f/assets/divider.svg" width="100%" height="10" alt=""/></p>
 

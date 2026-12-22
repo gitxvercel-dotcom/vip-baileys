@@ -4,6 +4,11 @@ All notable changes to **`@sahan-ofc/baileys`** are documented in this file.
 
 Releases up to and including 0.2.3 were published upstream as `@dnuzi/baileys` by DanuZz. Version 2.0.0 is the first release under the `@sahan-ofc/baileys` name.
 
+## [Unreleased]
+
+### Added
+- `sock.htmlApp(jid, { title, html, css, js, tabs, ... })` sends an HTML/CSS/JS page as an AI-rich message. The new `buildHtmlApp()` helper returns the combined page as a string.
+
 ## [2.0.0] - 2026-12-21
 
 ### Changed
